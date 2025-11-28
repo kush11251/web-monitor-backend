@@ -10,7 +10,7 @@ const activeCronJobs = {}; // Store cron jobs per monitor UUID
  */
 async function initializeMonitors() {
   try {
-    console.log("🚀 Initializing active monitors...");
+    // console.log("🚀 Initializing active monitors...");
     const allMonitorDocs = await Monitor.find({});
     
     let totalInitialized = 0;
@@ -23,7 +23,7 @@ async function initializeMonitors() {
       }
     }
     
-    console.log(`✅ Initialized ${totalInitialized} active monitor(s)`);
+    // console.log(`✅ Initialized ${totalInitialized} active monitor(s)`);
   } catch (err) {
     console.error("❌ Error initializing monitors:", err);
   }
@@ -38,7 +38,7 @@ async function startMonitorScheduler(userId, monitor) {
     const uuid = monitor.uuid;
 
     if (!uuid) {
-      console.log("❌ Monitor has no UUID. Cannot create scheduler.");
+      // console.log("❌ Monitor has no UUID. Cannot create scheduler.");
       return;
     }
 
@@ -50,16 +50,16 @@ async function startMonitorScheduler(userId, monitor) {
 
     // If monitor is disabled, do not schedule
     if (monitor.status === "disabled") {
-      console.log(`⏸️ Monitor disabled - Scheduler not started for: ${monitor.name}`);
+      // console.log(`⏸️ Monitor disabled - Scheduler not started for: ${monitor.name}`);
       return;
     }
 
     const schedule = `*/${seconds} * * * * *`;
 
-    console.log(`⏳ Scheduler started for ${monitor.name} every ${seconds} seconds`);
+    // console.log(`⏳ Scheduler started for ${monitor.name} every ${seconds} seconds`);
 
     const job = cron.schedule(schedule, async () => {
-      console.log(`🔁 Running scheduled check for ${monitor.name}`);
+      // console.log(`🔁 Running scheduled check for ${monitor.name}`);
 
       const monDoc = await Monitor.findOne({ userId });
       if (!monDoc) return;
@@ -148,14 +148,14 @@ async function runPing(userId, monitor) {
 
     await doc.save();
 
-    console.log(`📡 Ping done for ${monitor.name} | ${pingResult.statusCode}`);
+    // console.log(`📡 Ping done for ${monitor.name} | ${pingResult.statusCode}`);
     
     // Emit real-time update to connected user
 
-    console.log("Checking if user is connected for monitor update:", String(userId));
+    // console.log("Checking if user is connected for monitor update:", String(userId));
 
     if (isUserConnected(String(userId))) {
-        console.log(`Emitting monitor update to user: ${userId}`);
+        // console.log(`Emitting monitor update to user: ${userId}`);
 
       const total = item.responseLogs.length;
       const success = item.responseLogs.filter(l => l.pingStatusCode === 200).length;
@@ -198,7 +198,7 @@ function stopMonitorScheduler(uuid) {
   if (activeCronJobs[uuid]) {
     activeCronJobs[uuid].stop();
     delete activeCronJobs[uuid];
-    console.log(`🛑 Scheduler stopped for monitor UUID: ${uuid}`);
+    // console.log(`🛑 Scheduler stopped for monitor UUID: ${uuid}`);
   }
 }
 

@@ -11,7 +11,7 @@ const connectDB = async () => {
     await mongoose.connect(mongoUri, {
       // mongoose 7 has sensible defaults; keep options minimal
     });
-    console.log('MongoDB connected');
+    // console.log('MongoDB connected');
   } catch (err) {
     console.error('MongoDB connection error:', err.message);
     process.exit(1);

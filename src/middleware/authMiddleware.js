@@ -9,14 +9,14 @@ const authMiddleware = async (req, res, next) => {
     return res.status(401).json({ success: false, message: 'No token provided' });
   }
 
-  console.log('Verifying token:', token);
+  // console.log('Verifying token:', token);
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     // attach minimal user info to req.user
-    console.log('Token decoded:', decoded);
+    // console.log('Token decoded:', decoded);
     const user = await User.findOne({uuid: decoded.uuid}).select('-password');
-    console.log('User fetched from DB:', user);
+    // console.log('User fetched from DB:', user);
     if (!user || user.isDeleted) {
       return res.status(401).json({ success: false, message: 'User not found' });
     }

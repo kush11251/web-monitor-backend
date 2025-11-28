@@ -25,11 +25,11 @@ export function initializeSocket(token) {
   });
 
   socket.on('connect', () => {
-    console.log('✅ Connected to WebSocket');
+    // console.log('✅ Connected to WebSocket');
   });
 
   socket.on('disconnect', () => {
-    console.log('❌ Disconnected from WebSocket');
+    // console.log('❌ Disconnected from WebSocket');
   });
 
   socket.on('connect_error', (error) => {
@@ -70,7 +70,7 @@ export default function MonitorDashboard() {
 
     // Listen for monitor updates (individual monitor ping results)
     socket.on('monitor:update', (data) => {
-      console.log('📊 Monitor update:', data);
+      // console.log('📊 Monitor update:', data);
       
       // Update specific monitor in state
       setMonitors(prev => 
@@ -95,13 +95,13 @@ export default function MonitorDashboard() {
 
     // Listen for complete analytics updates
     socket.on('analytics:update', (data) => {
-      console.log('📈 Analytics update:', data);
+      // console.log('📈 Analytics update:', data);
       // Update your analytics state
     });
 
     // Listen for status changes
     socket.on('monitor:status', (data) => {
-      console.log('🔄 Status change:', data);
+      // console.log('🔄 Status change:', data);
       // Handle monitor status change
     });
 
@@ -219,11 +219,11 @@ const socket = io('http://localhost:3000', {
 });
 
 socket.on('connect', () => {
-  console.log('Connected!');
+  // console.log('Connected!');
 });
 
 socket.on('monitor:update', (data) => {
-  console.log('Monitor update:', data);
+  // console.log('Monitor update:', data);
   
   // Update your UI
   updateMonitorCard(data.monitor);

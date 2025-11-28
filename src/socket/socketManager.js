@@ -29,8 +29,8 @@ function initializeSocket(httpServer) {
 
       const decoded = jwt.verify(token, process.env.JWT_SECRET);
       socket.userId = decoded.uuid;
-      console.log("Socket decoded:", decoded);
-      console.log("Socket authenticated for user:", socket.userId);
+      // console.log("Socket decoded:", decoded);
+      // console.log("Socket authenticated for user:", socket.userId);
       next();
     } catch (err) {
       next(new Error("Invalid authentication token"));
@@ -38,10 +38,10 @@ function initializeSocket(httpServer) {
   });
 
   io.on("connection", (socket) => {
-    console.log("New socket connection established");
-    console.log("Socket details: ", socket.id, socket.userId);
+    // console.log("New socket connection established");
+    // console.log("Socket details: ", socket.id, socket.userId);
     const userId = socket.userId;
-    console.log(`✅ User connected: ${userId} (Socket: ${socket.id})`);
+    // console.log(`✅ User connected: ${userId} (Socket: ${socket.id})`);
 
     // Store user connection (support multiple connections per user)
     if (!connectedUsers.has(userId)) {
@@ -54,7 +54,7 @@ function initializeSocket(httpServer) {
 
     // Handle disconnection
     socket.on("disconnect", () => {
-      console.log(`❌ User disconnected: ${userId} (Socket: ${socket.id})`);
+      // console.log(`❌ User disconnected: ${userId} (Socket: ${socket.id})`);
       const userSockets = connectedUsers.get(userId);
       if (userSockets) {
         userSockets.delete(socket.id);
@@ -66,11 +66,11 @@ function initializeSocket(httpServer) {
 
     // Optional: Handle client requesting initial data
     socket.on("request:analytics", () => {
-      console.log(`📊 Analytics requested by user: ${userId}`);
+      // console.log(`📊 Analytics requested by user: ${userId}`);
     });
   });
 
-  console.log("🔌 Socket.IO initialized");
+  // console.log("🔌 Socket.IO initialized");
   return io;
 }
 

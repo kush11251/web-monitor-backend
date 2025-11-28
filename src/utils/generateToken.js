@@ -8,7 +8,7 @@ const jwt = require('jsonwebtoken');
 // };
 
 module.exports = function generateToken(user) {
-  console.log('Generating tokens for payload:', user);
+  // console.log('Generating tokens for payload:', user);
 
   const payload = {
     uuid: user.uuid,
@@ -22,7 +22,7 @@ module.exports = function generateToken(user) {
     { expiresIn: "15m" }
   );
 
-  console.log('Access Token generated:', accessToken);
+  // console.log('Access Token generated:', accessToken);
 
   const refreshToken = jwt.sign(
     { uuid: user.uuid },

@@ -36,7 +36,7 @@ function connectSocket() {
         });
 
         socket.on('connect', () => {
-            console.log('✅ Connected to WebSocket server');
+            // console.log('✅ Connected to WebSocket server');
             updateStatus('connected', 'Connected');
             connectBtn.disabled = true;
             disconnectBtn.disabled = false;
@@ -45,7 +45,7 @@ function connectSocket() {
         });
 
         socket.on('disconnect', () => {
-            console.log('❌ Disconnected from WebSocket server');
+            // console.log('❌ Disconnected from WebSocket server');
             updateStatus('disconnected', 'Disconnected');
             connectBtn.disabled = false;
             disconnectBtn.disabled = true;
@@ -63,19 +63,19 @@ function connectSocket() {
 
         // Listen for monitor updates
         socket.on('monitor:update', (data) => {
-            console.log('📊 Monitor update received:', data);
+            // console.log('📊 Monitor update received:', data);
             handleMonitorUpdate(data);
         });
 
         // Listen for analytics updates
         socket.on('analytics:update', (data) => {
-            console.log('📈 Analytics update received:', data);
+            // console.log('📈 Analytics update received:', data);
             handleAnalyticsUpdate(data);
         });
 
         // Listen for status changes
         socket.on('monitor:status', (data) => {
-            console.log('🔄 Status change received:', data);
+            // console.log('🔄 Status change received:', data);
             handleStatusChange(data);
         });
 
@@ -150,7 +150,7 @@ function handleMonitorUpdate(data) {
  * Handle analytics update event
  */
 function handleAnalyticsUpdate(data) {
-    console.log('Analytics data:', data);
+    // console.log('Analytics data:', data);
     // You can add custom handling for analytics updates here
 }
 
@@ -158,7 +158,7 @@ function handleAnalyticsUpdate(data) {
  * Handle status change event
  */
 function handleStatusChange(data) {
-    console.log('Status changed:', data);
+    // console.log('Status changed:', data);
     // Update the monitor status in the UI
     if (monitors.has(data.monitorId)) {
         const monitor = monitors.get(data.monitorId);

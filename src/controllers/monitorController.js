@@ -9,11 +9,11 @@ exports.addWebsiteMonitor = async (req, res) => {
   try {
     const userId = req.user.uuid;
 
-    console.log("User ID for monitor addition:", userId);
+    // console.log("User ID for monitor addition:", userId);
 
     const { name, url, refreshTime, occurances, parallelLimit } = req.body;
 
-    console.log("Adding website monitor:", { name, url, refreshTime, occurances, parallelLimit });
+    // console.log("Adding website monitor:", { name, url, refreshTime, occurances, parallelLimit });
 
     let monitorDoc = await Monitor.findOne({ userId: userId });
     if (!monitorDoc) monitorDoc = new Monitor({ userId, monitors: [] });
@@ -61,7 +61,7 @@ exports.addApiMonitor = async (req, res) => {
   try {
     const userId = req.user.uuid;
 
-    console.log("User ID for API monitor addition:", userId);
+    // console.log("User ID for API monitor addition:", userId);
 
     const {
       name,
@@ -307,7 +307,7 @@ exports.getAllAnalytics = async (req, res) => {
   try {
     const userId = req.user.uuid;
 
-    console.log("Fetching dashboard analytics for user:", req.user);
+    // console.log("Fetching dashboard analytics for user:", req.user);
 
     const monitorRecord = await Monitor.findOne({ userId: userId });
     if (!monitorRecord)
